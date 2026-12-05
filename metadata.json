@@ -1,0 +1,6 @@
+{
+  "name": "Mohka House",
+  "description": "Yemeni coffee and tea house in Oakland's Dimond District featuring high-altitude Haraz spiced coffees, Adeni chai, pastries, and late-evening hospitality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

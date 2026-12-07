@@ -10,6 +10,7 @@ import {
   SWEETNESS_LEVELS,
   calculateCustomizedPrice,
   formatCurrency,
+  isFoodCategory,
 } from '../data/mohkaData';
 import { ResilientImage } from './ResilientImage';
 
@@ -35,11 +36,11 @@ export function CustomizerModal({ item, onClose, onAddToBag }: CustomizerModalPr
     if (!item) return;
     setCustomization({
       size: '12oz',
-      temperature: 'hot',
+      temperature: item.defaultTemp ?? 'hot',
       spice: item.defaultSpice ?? 'traditional',
       sweetness: item.defaultSweetness ?? 'light',
       milk: item.defaultMilk ?? 'whole',
-      warming: 'warmed',
+      warming: item.servedChilled ? 'room-temp' : 'warmed',
       note: '',
     });
     setQuantity(1);
@@ -56,7 +57,7 @@ export function CustomizerModal({ item, onClose, onAddToBag }: CustomizerModalPr
 
   if (!item) return null;
 
-  const isPastry = item.category === 'pastry';
+  const isFood = isFoodCategory(item.category);
   const availableSizes = item.supportsDallah
     ? DRINK_SIZES
     : DRINK_SIZES.filter((size) => size.id !== 'dallah');
@@ -117,32 +118,39 @@ export function CustomizerModal({ item, onClose, onAddToBag }: CustomizerModalPr
           <div className="p-5 sm:p-6 space-y-6 flex-1">
             <p className="text-sm text-[#5E4E43] leading-relaxed">{item.description}</p>
 
-            {isPastry ? (
-              <div>
-                <p className="text-sm font-semibold text-[#1E1612] mb-2.5">Preparation</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {PASTRY_WARMING_OPTIONS.map((option) => {
-                    const active = (customization.warming ?? 'warmed') === option.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() =>
-                          setCustomization((prev) => ({ ...prev, warming: option.id }))
-                        }
-                        className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-[#EFE8DC] border-[#A6482E] text-[#1E1612]'
-                            : 'bg-[#FAF7F2] border-[#DCD2C2] text-[#5E4E43] hover:border-[#B48341]'
-                        }`}
-                      >
-                        <div className="text-sm font-semibold text-[#1E1612]">{option.label}</div>
-                        <div className="text-xs text-[#5E4E43] mt-0.5">{option.detail}</div>
-                      </button>
-                    );
-                  })}
+            {isFood ? (
+              item.servedChilled ? (
+                <div className="p-4 rounded-lg bg-[#EFE8DC] border border-[#DCD2C2] text-sm text-[#5E4E43]">
+                  <span className="font-semibold text-[#1E1612]">Prepared Chilled: </span>
+                  Packed fresh from our patisserie case at pickup.
                 </div>
-              </div>
+              ) : (
+                <div>
+                  <p className="text-sm font-semibold text-[#1E1612] mb-2.5">Preparation</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {PASTRY_WARMING_OPTIONS.map((option) => {
+                      const active = (customization.warming ?? 'warmed') === option.id;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() =>
+                            setCustomization((prev) => ({ ...prev, warming: option.id }))
+                          }
+                          className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#EFE8DC] border-[#A6482E] text-[#1E1612]'
+                              : 'bg-[#FAF7F2] border-[#DCD2C2] text-[#5E4E43] hover:border-[#B48341]'
+                          }`}
+                        >
+                          <div className="text-sm font-semibold text-[#1E1612]">{option.label}</div>
+                          <div className="text-xs text-[#5E4E43] mt-0.5">{option.detail}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )
             ) : (
               <>
                 {/* Cup Size */}

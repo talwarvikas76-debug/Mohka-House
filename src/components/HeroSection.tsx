@@ -8,9 +8,9 @@ interface HeroSectionProps {
 
 const HIGHLIGHTS = [
   { label: 'Single-Origin Terroir', value: 'Mountains of Haraz, Yemen' },
-  { label: 'Mountain Micro-Beans', value: '60% Smaller · Dense Aroma' },
+  { label: 'Guest Rating', value: '4.9 / 5 Stars in Oakland' },
   { label: 'Late-Evening Hours', value: 'Open Daily Until 9:30 PM' },
-  { label: 'Dimond District', value: '2139 MacArthur Blvd, Oakland' },
+  { label: 'Dimond District', value: '2139 MacArthur Blvd · (510) 479-3217' },
 ];
 
 export function HeroSection({ onOpenFeaturedDrink }: HeroSectionProps) {
@@ -27,13 +27,13 @@ export function HeroSection({ onOpenFeaturedDrink }: HeroSectionProps) {
               </p>
 
               <h1 className="font-serif text-[40px] sm:text-[54px] lg:text-[60px] leading-[1.06] font-semibold tracking-[-0.01em] text-[#1E1612] mb-6">
-                Yemeni Coffee &amp; Spiced Hospitality, Poured Warm Into the Evening.
+                Yemeni Coffee, Spiced Chai &amp; Warm Bakery, Served Into the Evening.
               </h1>
 
               <p className="text-base sm:text-[17px] text-[#5E4E43] leading-[1.68] max-w-[54ch] mb-8">
-                Rooted in the mountain terraces of Haraz and the architectural warmth of Old Sanaa,
-                Mohka House brings cardamom-infused Mufawar, slow-simmered Adeni chai, and warm
-                honeycomb bread to Oakland until 9:30 PM every night.
+                Rooted in the mountain terraces of Haraz and the warmth of Old Sanaa, Mohka House
+                serves cardamom-rich Mofawar, Adeni chai, honey-glazed Sabaya, Khaliat Alnahl, and
+                baked savory fatayer in Oakland until 9:30 PM daily.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -41,7 +41,7 @@ export function HeroSection({ onOpenFeaturedDrink }: HeroSectionProps) {
                   href="#menu"
                   className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-[#FAF7F2] bg-[#A6482E] hover:bg-[#8A3923] rounded-lg transition-colors duration-150 whitespace-nowrap min-h-[44px]"
                 >
-                  <span>Explore the Menu</span>
+                  <span>Explore Full Menu</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                 </a>
 
@@ -50,7 +50,7 @@ export function HeroSection({ onOpenFeaturedDrink }: HeroSectionProps) {
                   onClick={onOpenFeaturedDrink}
                   className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#1E1612] bg-[#EFE8DC] hover:bg-[#E4DAC9] border border-[#DCD2C2] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer min-h-[44px]"
                 >
-                  <span>Customize Signature Mufawar</span>
+                  <span>Customize Signature Mofawar</span>
                   <ArrowDownRight className="w-4 h-4 text-[#A6482E]" strokeWidth={1.75} />
                 </button>
               </div>

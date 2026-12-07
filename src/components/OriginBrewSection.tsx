@@ -240,7 +240,7 @@ export function OriginBrewSection({ onCustomizeBrewById }: OriginBrewSectionProp
                       activeBrew.id === 'brew-adeni'
                         ? GENERATED_IMAGES.adeniChai
                         : activeBrew.id === 'brew-qishr'
-                          ? GENERATED_IMAGES.pistachioIced
+                          ? GENERATED_IMAGES.qishrGinger
                           : activeBrew.id === 'brew-jubani'
                             ? GENERATED_IMAGES.heroPour
                             : GENERATED_IMAGES.mufawar

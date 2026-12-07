@@ -124,14 +124,20 @@ export default function App() {
   const handleQuickAdd = (item: MenuItem) => {
     const defaultCustomization: DrinkCustomization = {
       size: '12oz',
-      temperature: 'hot',
+      temperature: item.defaultTemp ?? 'hot',
       spice: item.defaultSpice ?? 'traditional',
       sweetness: item.defaultSweetness ?? 'light',
       milk: item.defaultMilk ?? 'whole',
-      warming: 'warmed',
+      warming: item.servedChilled ? 'room-temp' : 'warmed',
       note: '',
     };
     handleAddToBag(item, defaultCustomization, 1);
+  };
+
+  const handleAddPairing = (drink: MenuItem, food: MenuItem) => {
+    handleQuickAdd(drink);
+    handleQuickAdd(food);
+    setToastMessage(`Added ${drink.name} + ${food.name} pairing to your pickup bag`);
   };
 
   const handleUpdateQuantity = (lineId: string, delta: number) => {
@@ -189,6 +195,7 @@ export default function App() {
         <MenuSection
           onSelectItemToCustomize={(item) => setCustomizingItem(item)}
           onQuickAdd={handleQuickAdd}
+          onAddPairing={handleAddPairing}
         />
         <OriginBrewSection onCustomizeBrewById={handleCustomizeById} />
         <StoryVisitSection />

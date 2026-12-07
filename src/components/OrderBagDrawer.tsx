@@ -3,6 +3,7 @@ import { CheckCircle2, Clock, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide
 import {
   CAFE_INFO,
   CartLineItem,
+  GENERATED_IMAGES,
   PICKUP_SLOTS,
   PickupOrder,
   formatCurrency,
@@ -95,16 +96,24 @@ export function OrderBagDrawer({
       <div className="bg-[#FAF7F2] border-l border-[#DCD2C2] w-full max-w-md h-full flex flex-col shadow-2xl">
         {/* Drawer Header */}
         <div className="px-6 py-5 border-b border-[#DCD2C2] bg-[#F6F1E9] flex items-center justify-between gap-4">
-          <div>
-            <h2
-              id="order-bag-title"
-              className="font-serif text-2xl font-semibold text-[#1E1612] leading-tight"
-            >
-              {showReceiptView ? 'Pickup Confirmed' : 'Your Pickup Bag'}
-            </h2>
-            <p className="text-xs text-[#5E4E43] mt-0.5">
-              {CAFE_INFO.addressLine1} · {CAFE_INFO.neighborhood}
-            </p>
+          <div className="flex items-center gap-3">
+            <img
+              src={GENERATED_IMAGES.logo}
+              alt="Mohka House logo"
+              referrerPolicy="no-referrer"
+              className="w-10 h-10 rounded-full object-cover ring-1 ring-[#B48341]/70 bg-[#1C1410] shrink-0"
+            />
+            <div>
+              <h2
+                id="order-bag-title"
+                className="font-serif text-2xl font-semibold text-[#1E1612] leading-tight"
+              >
+                {showReceiptView ? 'Pickup Confirmed' : 'Your Pickup Bag'}
+              </h2>
+              <p className="text-xs text-[#5E4E43] mt-0.5">
+                {CAFE_INFO.addressLine1} · {CAFE_INFO.neighborhood}
+              </p>
+            </div>
           </div>
           <button
             type="button"

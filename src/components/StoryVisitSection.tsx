@@ -7,8 +7,8 @@ import {
   Pin,
   useAdvancedMarkerRef,
 } from '@vis.gl/react-google-maps';
-import { Check, Clock, Copy, ExternalLink, MapPin, Navigation } from 'lucide-react';
-import { CAFE_INFO, GENERATED_IMAGES } from '../data/mohkaData';
+import { Check, Clock, Copy, ExternalLink, MapPin, Navigation, Phone } from 'lucide-react';
+import { CAFE_AMENITIES, CAFE_INFO, GENERATED_IMAGES } from '../data/mohkaData';
 import { ResilientImage } from './ResilientImage';
 
 const MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) ?? '';
@@ -47,6 +47,7 @@ function MohkaHouseMarker() {
               {CAFE_INFO.addressLine1} ({CAFE_INFO.crossStreet})
             </p>
             <p className="text-xs text-[#5E4E43]">{CAFE_INFO.cityStateZip}</p>
+            <p className="text-xs text-[#5E4E43] mt-0.5">{CAFE_INFO.phone}</p>
             <p className="text-xs font-medium text-[#A6482E] mt-1.5">
               {CAFE_INFO.hoursSummary}
             </p>
@@ -215,6 +216,28 @@ export function StoryVisitSection() {
                   </div>
                 </div>
 
+                {/* Phone & Guest Rating */}
+                <div className="pt-6 border-t border-[#DCD2C2] flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-medium tracking-[0.1em] uppercase text-[#A6482E] mb-1">
+                      <Phone className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Call the Cafe</span>
+                    </div>
+                    <a
+                      href={CAFE_INFO.phoneHref}
+                      className="font-mono tabular-nums text-base font-medium text-[#1E1612] hover:text-[#A6482E] transition-colors"
+                    >
+                      {CAFE_INFO.phone}
+                    </a>
+                  </div>
+                  <div className="text-left sm:text-right">
+                    <p className="text-xs text-[#5E4E43]">Guest Rating</p>
+                    <p className="font-mono tabular-nums text-sm font-medium text-[#1E1612] mt-0.5">
+                      {CAFE_INFO.ratingLabel}
+                    </p>
+                  </div>
+                </div>
+
                 {/* Hours Schedule */}
                 <div className="pt-6 border-t border-[#DCD2C2] space-y-3">
                   <div className="flex items-center gap-2 text-xs font-medium tracking-[0.1em] uppercase text-[#A6482E]">
@@ -294,6 +317,20 @@ export function StoryVisitSection() {
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Cafe Amenities & Atmosphere Strip */}
+          <div className="mt-10 pt-8 border-t border-[#DCD2C2] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {CAFE_AMENITIES.map((amenity) => (
+              <div key={amenity.label} className="space-y-1.5">
+                <h3 className="font-serif text-xl font-semibold text-[#1E1612] leading-snug">
+                  {amenity.label}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5E4E43] leading-relaxed">
+                  {amenity.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

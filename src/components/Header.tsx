@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
+import { GENERATED_IMAGES } from '../data/mohkaData';
 
 interface HeaderProps {
   bagCount: number;
@@ -19,12 +20,20 @@ export function Header({ bagCount, onOpenBag }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#F6F1E9]/95 backdrop-blur-md border-b border-[#DCD2C2]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Brand emblem + single-line wordmark */}
         <a
           href="#top"
-          className="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1E1612] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 group"
         >
-          Mohka House
+          <img
+            src={GENERATED_IMAGES.logo}
+            alt="Mohka House logo"
+            referrerPolicy="no-referrer"
+            className="w-10 h-10 rounded-full object-cover ring-1 ring-[#B48341]/70 bg-[#1C1410] shrink-0"
+          />
+          <span className="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1E1612] group-hover:text-[#A6482E] transition-colors">
+            Mohka House
+          </span>
         </a>
 
         {/* Zone 2: 4 concise single-line nav links */}
